@@ -3,12 +3,18 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/commands";
-import { handlerLogin, handlerRegister, handlerReset } from "./commands/users";
+import {
+  handlerListUsers,
+  handlerLogin,
+  handlerRegister,
+  handlerReset,
+} from "./commands/users";
 
 const Commands = {
   login: "login",
   register: "register",
   reset: "reset",
+  users: "users",
 } as const;
 
 async function main() {
@@ -26,6 +32,7 @@ async function main() {
   registerCommand(commandsRegistry, Commands.login, handlerLogin);
   registerCommand(commandsRegistry, Commands.register, handlerRegister);
   registerCommand(commandsRegistry, Commands.reset, handlerReset);
+  registerCommand(commandsRegistry, Commands.users, handlerListUsers);
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);

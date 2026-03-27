@@ -1,5 +1,10 @@
-import { setUser } from "../config";
-import { createUser, getUser, resetUsers } from "../lib/db/queries/users";
+import { readConfig, setUser } from "../config";
+import {
+  createUser,
+  getUser,
+  getUsers,
+  resetUsers,
+} from "../lib/db/queries/users";
 
 export async function handlerLogin(cmdName: string, ...args: string[]) {
   if (args.length !== 1 || typeof args[0] !== "string") {
@@ -32,6 +37,16 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
 }
 
 export async function handlerReset(_cmdName: string) {
-  await resetUsers()
+  await resetUsers();
   console.log("DB Users table reset successfully!");
+}
+
+export async function handlerListUsers(_cmdName: string) {
+  const users = await getUsers();
+  const { currentUserName } = readConfig();
+
+  for (const user of users) {
+    const suffix = user.name === currentUserName ? " (current)" : "";
+    console.log(`* ${user.name}${suffix}`);
+  }
 }
