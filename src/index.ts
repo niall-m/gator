@@ -4,6 +4,7 @@ import {
   registerCommand,
   runCommand,
 } from "./commands/commands";
+import { handlerAddFeed } from "./commands/feeds";
 import {
   handlerListUsers,
   handlerLogin,
@@ -17,6 +18,7 @@ const Commands = {
   reset: "reset",
   users: "users",
   agg: "agg",
+  add: "addfeed",
 } as const;
 
 async function main() {
@@ -36,6 +38,7 @@ async function main() {
   registerCommand(commandsRegistry, Commands.reset, handlerReset);
   registerCommand(commandsRegistry, Commands.users, handlerListUsers);
   registerCommand(commandsRegistry, Commands.agg, handlerAggregate);
+  registerCommand(commandsRegistry, Commands.add, handlerAddFeed);
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
