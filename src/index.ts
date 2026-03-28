@@ -1,3 +1,4 @@
+import { handlerAggregate } from "./commands/aggregate";
 import {
   CommandsRegistry,
   registerCommand,
@@ -15,6 +16,7 @@ const Commands = {
   register: "register",
   reset: "reset",
   users: "users",
+  agg: "agg",
 } as const;
 
 async function main() {
@@ -33,6 +35,7 @@ async function main() {
   registerCommand(commandsRegistry, Commands.register, handlerRegister);
   registerCommand(commandsRegistry, Commands.reset, handlerReset);
   registerCommand(commandsRegistry, Commands.users, handlerListUsers);
+  registerCommand(commandsRegistry, Commands.agg, handlerAggregate);
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
