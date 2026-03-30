@@ -36,7 +36,7 @@ export async function getFeedByURL(url: string) {
 export async function markFeedFetched(feedId: string) {
   const result = await db
     .update(feeds)
-    .set({ lastFetchedAt: new Date })
+    .set({ updatedAt: new Date(), lastFetchedAt: new Date() })
     .where(eq(feeds.id, feedId))
     .returning();
 

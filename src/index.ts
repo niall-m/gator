@@ -17,6 +17,7 @@ import {
   handlerReset,
 } from "./commands/users";
 import { middlewareLoggedIn } from "./commands/middleware";
+import { handlerBrowse } from "./commands/browse";
 
 const Commands = {
   login: "login",
@@ -29,6 +30,7 @@ const Commands = {
   follow: "follow",
   following: "following",
   unfollow: "unfollow",
+  browse: "browse",
 } as const;
 
 async function main() {
@@ -68,6 +70,11 @@ async function main() {
     commandsRegistry,
     Commands.unfollow,
     middlewareLoggedIn(handlerUnfollow),
+  );
+  registerCommand(
+    commandsRegistry,
+    Commands.browse,
+    middlewareLoggedIn(handlerBrowse),
   );
 
   try {

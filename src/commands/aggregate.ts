@@ -1,5 +1,7 @@
+import { createPost } from "../lib/db/queries/posts";
 import { getNextFeedToFetch, markFeedFetched } from "../lib/db/queries/feeds";
 import { fetchFeed } from "../lib/rss";
+import { Post } from "../lib/db/schema";
 
 export async function handlerAggregate(cmdName: string, ...args: string[]) {
   if (args.length !== 1 || typeof args[0] !== "string") {
@@ -40,14 +42,25 @@ async function scrapeFeeds() {
   console.log(`\nFetching feed: ${nextFeed.name}`);
 
   const fetchedFeed = await fetchFeed(nextFeed.url);
-  
-  console.log(
-    `Feed collected, ${fetchedFeed.channel.item.length} posts found\n`
-  );
+  let savedPosts = 0;
 
   for (const item of fetchedFeed.channel.item) {
-    console.log(item.title);
+    const createdPost = await createPost({
+      url: item.link,
+      feedId: nextFeed.id,
+      title: item.title,
+      description: item.description,
+      publishedAt: parsePublishedAt(item.pubDate),
+    } satisfies Post);
+
+    if (createdPost) {
+      savedPosts += 1;
+    }
   }
+
+  console.log(
+    `Feed collected, ${savedPosts} new posts saved from ${fetchedFeed.channel.item.length} items\n`,
+  );
 }
 
 function parseDuration(durationStr: string): number {
@@ -77,5 +90,17 @@ function parseDuration(durationStr: string): number {
 }
 
 function handleError(err: unknown) {
-  console.error(`Error scraping feeds: ${err instanceof Error ? err.message : err}`);
+  console.error(
+    `Error scraping feeds: ${err instanceof Error ? err.message : err}`,
+  );
+}
+
+function parsePublishedAt(pubDate: string): Date | null {
+  const parsedDate = new Date(pubDate);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return null;
+  }
+
+  return parsedDate;
 }
