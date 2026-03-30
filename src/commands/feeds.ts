@@ -1,23 +1,19 @@
-import { readConfig } from "../config";
-import { getUser } from "../lib/db/queries/users";
 import { createFeed, getFeedsWithUsers } from "../lib/db/queries/feeds";
 import { Feed, User } from "../lib/db/schema";
 import { printFeedFollow } from "./follows";
 import { createFeedFollow } from "../lib/db/queries/follows";
 
-export async function handlerAddFeed(cmdName: string, ...args: string[]) {
+export async function handlerAddFeed(
+  cmdName: string,
+  user: User,
+  ...args: string[]
+) {
   if (
     args.length !== 2 ||
     typeof args[0] !== "string" ||
     typeof args[1] !== "string"
   ) {
     throw new Error(`Usage: ${cmdName} <RSSFeed name> <RSSFeed url>`);
-  }
-
-  const { currentUserName } = readConfig();
-  const user = await getUser(currentUserName);
-  if (!user) {
-    throw new Error(`User ${currentUserName} not found`);
   }
 
   const feedName = args[0];

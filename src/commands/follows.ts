@@ -1,20 +1,17 @@
-import { readConfig } from "../config";
-import { getUser } from "../lib/db/queries/users";
 import { getFeedByURL } from "../lib/db/queries/feeds";
 import {
   createFeedFollow,
   getFeedFollowsForUser,
 } from "../lib/db/queries/follows";
+import { User } from "../lib/db/schema";
 
-export async function handlerFollowFeed(cmdName: string, ...args: string[]) {
+export async function handlerFollowFeed(
+  cmdName: string,
+  user: User,
+  ...args: string[]
+) {
   if (args.length !== 1 || typeof args[0] !== "string") {
     throw new Error(`Usage: ${cmdName} <RSSFeed url>`);
-  }
-
-  const { currentUserName } = readConfig();
-  const user = await getUser(currentUserName);
-  if (!user) {
-    throw new Error(`User ${currentUserName} not found`);
   }
 
   const url = args[0];
@@ -29,13 +26,7 @@ export async function handlerFollowFeed(cmdName: string, ...args: string[]) {
   printFeedFollow(feedFollow.username, feedFollow.feedname);
 }
 
-export async function handlerGetUserFollows(_cmdName: string) {
-  const { currentUserName } = readConfig();
-  const user = await getUser(currentUserName);
-  if (!user) {
-    throw new Error(`User ${currentUserName} not found`);
-  }
-
+export async function handlerGetUserFollows(_cmdName: string, user: User) {
   const follows = await getFeedFollowsForUser(user.id);
   if (follows.length === 0) {
     console.log(`No feed follows found for this user.`);

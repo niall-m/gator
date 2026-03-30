@@ -12,6 +12,7 @@ import {
   handlerRegister,
   handlerReset,
 } from "./commands/users";
+import { middlewareLoggedIn } from "./commands/middleware";
 
 const Commands = {
   login: "login",
@@ -42,10 +43,22 @@ async function main() {
   registerCommand(commandsRegistry, Commands.reset, handlerReset);
   registerCommand(commandsRegistry, Commands.users, handlerListUsers);
   registerCommand(commandsRegistry, Commands.agg, handlerAggregate);
-  registerCommand(commandsRegistry, Commands.addfeed, handlerAddFeed);
+  registerCommand(
+    commandsRegistry,
+    Commands.addfeed,
+    middlewareLoggedIn(handlerAddFeed),
+  );
   registerCommand(commandsRegistry, Commands.feeds, handlerListFeeds);
-  registerCommand(commandsRegistry, Commands.follow, handlerFollowFeed);
-  registerCommand(commandsRegistry, Commands.following, handlerGetUserFollows);
+  registerCommand(
+    commandsRegistry,
+    Commands.follow,
+    middlewareLoggedIn(handlerFollowFeed),
+  );
+  registerCommand(
+    commandsRegistry,
+    Commands.following,
+    middlewareLoggedIn(handlerGetUserFollows),
+  );
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
