@@ -115,7 +115,11 @@ export async function fetchFeed(feedURL: string): Promise<RSSFeed> {
   }
 
   const xmlText = await res.text();
-  const parser = new XMLParser();
+  const parser = new XMLParser({
+    processEntities: {
+      maxTotalExpansions: 10_000,
+    },
+  });
   const parsed: unknown = parser.parse(xmlText);
 
   const channel = getChannel(parsed);
