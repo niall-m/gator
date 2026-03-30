@@ -5,7 +5,11 @@ import {
   runCommand,
 } from "./commands/commands";
 import { handlerAddFeed, handlerListFeeds } from "./commands/feeds";
-import { handlerFollowFeed, handlerGetUserFollows } from "./commands/follows";
+import {
+  handlerFollowFeed,
+  handlerGetUserFollows,
+  handlerUnfollow,
+} from "./commands/follows";
 import {
   handlerListUsers,
   handlerLogin,
@@ -24,6 +28,7 @@ const Commands = {
   feeds: "feeds",
   follow: "follow",
   following: "following",
+  unfollow: "unfollow",
 } as const;
 
 async function main() {
@@ -58,6 +63,11 @@ async function main() {
     commandsRegistry,
     Commands.following,
     middlewareLoggedIn(handlerGetUserFollows),
+  );
+  registerCommand(
+    commandsRegistry,
+    Commands.unfollow,
+    middlewareLoggedIn(handlerUnfollow),
   );
 
   try {
