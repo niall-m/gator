@@ -19,20 +19,6 @@ import {
 import { middlewareLoggedIn } from "./commands/middleware";
 import { handlerBrowse } from "./commands/browse";
 
-const Commands = {
-  login: "login",
-  register: "register",
-  reset: "reset",
-  users: "users",
-  agg: "agg",
-  addfeed: "addfeed",
-  feeds: "feeds",
-  follow: "follow",
-  following: "following",
-  unfollow: "unfollow",
-  browse: "browse",
-} as const;
-
 async function main() {
   const args = process.argv.slice(2);
 
@@ -45,35 +31,35 @@ async function main() {
   const cmdArgs = args.slice(1);
   const commandsRegistry: CommandsRegistry = {};
 
-  registerCommand(commandsRegistry, Commands.login, handlerLogin);
-  registerCommand(commandsRegistry, Commands.register, handlerRegister);
-  registerCommand(commandsRegistry, Commands.reset, handlerReset);
-  registerCommand(commandsRegistry, Commands.users, handlerListUsers);
-  registerCommand(commandsRegistry, Commands.agg, handlerAggregate);
+  registerCommand(commandsRegistry, "login", handlerLogin);
+  registerCommand(commandsRegistry, "register", handlerRegister);
+  registerCommand(commandsRegistry, "reset", handlerReset);
+  registerCommand(commandsRegistry, "users", handlerListUsers);
+  registerCommand(commandsRegistry, "agg", handlerAggregate);
+  registerCommand(commandsRegistry, "feeds", handlerListFeeds);
   registerCommand(
     commandsRegistry,
-    Commands.addfeed,
+    "addfeed",
     middlewareLoggedIn(handlerAddFeed),
   );
-  registerCommand(commandsRegistry, Commands.feeds, handlerListFeeds);
   registerCommand(
     commandsRegistry,
-    Commands.follow,
+    "follow",
     middlewareLoggedIn(handlerFollowFeed),
   );
   registerCommand(
     commandsRegistry,
-    Commands.following,
+    "following",
     middlewareLoggedIn(handlerGetUserFollows),
   );
   registerCommand(
     commandsRegistry,
-    Commands.unfollow,
+    "unfollow",
     middlewareLoggedIn(handlerUnfollow),
   );
   registerCommand(
     commandsRegistry,
-    Commands.browse,
+    "browse",
     middlewareLoggedIn(handlerBrowse),
   );
 
