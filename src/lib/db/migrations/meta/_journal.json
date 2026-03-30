@@ -15,6 +15,13 @@
       "when": 1774716755687,
       "tag": "0001_rare_lady_vermin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1774723964007,
+      "tag": "0002_mighty_red_skull",
+      "breakpoints": true
     }
   ]
 }

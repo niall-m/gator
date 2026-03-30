@@ -1,4 +1,4 @@
-import { pgTable, timestamp, text, uuid } from "drizzle-orm/pg-core";
+import { pgTable, timestamp, text, uuid, unique } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey().notNull(),
@@ -27,3 +27,31 @@ export const feeds = pgTable("feeds", {
 });
 
 export type Feed = typeof feeds.$inferSelect;
+
+export const feedFollows = pgTable(
+  "feed_follows",
+  {
+    id: uuid("id").defaultRandom().primaryKey().notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    userId: uuid("user_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+    feedId: uuid("feed_id")
+      .references(() => feeds.id, { onDelete: "cascade" })
+      .notNull(),
+  },
+  (table) => {
+    return {
+      userIdFeedIdUnique: unique("feed_follows_user_id_feed_id_unique").on(
+        table.userId,
+        table.feedId,
+      ),
+    };
+  },
+);
+
+export type FeedFollow = typeof feedFollows.$inferSelect;

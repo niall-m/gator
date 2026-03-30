@@ -2,6 +2,8 @@ import { readConfig } from "../config";
 import { getUser } from "../lib/db/queries/users";
 import { createFeed, getFeedsWithUsers } from "../lib/db/queries/feeds";
 import { Feed, User } from "../lib/db/schema";
+import { printFeedFollow } from "./follows";
+import { createFeedFollow } from "../lib/db/queries/follows";
 
 export async function handlerAddFeed(cmdName: string, ...args: string[]) {
   if (
@@ -25,6 +27,9 @@ export async function handlerAddFeed(cmdName: string, ...args: string[]) {
   if (!feed) {
     throw new Error("Failed to create feed");
   }
+
+  const feedFollow = await createFeedFollow(user.id, feed.id);
+  printFeedFollow(user.name, feedFollow.feedname);
 
   console.log("Feed created successfully:");
   printFeed(feed, user);
